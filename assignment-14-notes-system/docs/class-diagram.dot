@@ -1,0 +1,86 @@
+digraph NotesManagementSystem {
+  graph [rankdir=TB, bgcolor="white", pad="0.35", nodesep="0.85", ranksep="1.0", splines=polyline, fontname="Arial", labelloc="t", label="Simple Notes Management System - UML Class Diagram", fontsize=18];
+  node [shape=plain, fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9, color="#344054", penwidth=1.2];
+
+  User [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#344054">
+      <TR><TD BGCOLOR="#DCEBFA"><B>User</B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">+ id: number</TD></TR>
+      <TR><TD ALIGN="LEFT">+ name: string</TD></TR>
+      <TR><TD ALIGN="LEFT">+ email: string</TD></TR>
+      <TR><TD ALIGN="LEFT">- password: string</TD></TR>
+      <TR><TD ALIGN="LEFT"># phone: string</TD></TR>
+      <TR><TD ALIGN="LEFT">- _age: number</TD></TR>
+      <TR><TD ALIGN="LEFT">- notebooks: NoteBook[]</TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">+ get age(): number</TD></TR>
+      <TR><TD ALIGN="LEFT">+ set age(value: number): void</TD></TR>
+      <TR><TD ALIGN="LEFT">+ addNotebook(notebook: NoteBook): void</TD></TR>
+      <TR><TD ALIGN="LEFT">+ removeNotebook(notebookId: number): boolean</TD></TR>
+      <TR><TD ALIGN="LEFT">+ getAllNotebooks(): NoteBook[]</TD></TR>
+      <TR><TD ALIGN="LEFT">+ displayInfo(): void</TD></TR>
+    </TABLE>
+  >];
+
+  Admin [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#344054">
+      <TR><TD BGCOLOR="#E9E2F8"><B>Admin</B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">+ manageNotes(noteBook: NoteBook, action: { type: "list" }): Note[]</TD></TR>
+      <TR><TD ALIGN="LEFT">+ manageNotes(noteBook: NoteBook, action: { type: "add"; tittle: string; content: string }): Note</TD></TR>
+      <TR><TD ALIGN="LEFT">+ manageNotes(noteBook: NoteBook, action: { type: "edit"; noteId: number; tittle: string; content: string }): boolean</TD></TR>
+      <TR><TD ALIGN="LEFT">+ manageNotes(noteBook: NoteBook, action: { type: "remove"; noteId: number }): boolean</TD></TR>
+    </TABLE>
+  >];
+
+  NoteBook [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#344054">
+      <TR><TD BGCOLOR="#DDF3E4"><B>NoteBook</B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">+ id: number</TD></TR>
+      <TR><TD ALIGN="LEFT">- notes: Note[]</TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">+ addNote(tittle: string, content: string, author: User): Note</TD></TR>
+      <TR><TD ALIGN="LEFT">+ updateNote(noteId: number, tittle: string, content: string): boolean</TD></TR>
+      <TR><TD ALIGN="LEFT">+ removeNote(noteId: number): boolean</TD></TR>
+      <TR><TD ALIGN="LEFT">+ getAllNotes(): Note[]</TD></TR>
+    </TABLE>
+  >];
+
+  Note [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#344054">
+      <TR><TD BGCOLOR="#FFF0D8"><B>Note</B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">+ id: number</TD></TR>
+      <TR><TD ALIGN="LEFT">+ tittle: string</TD></TR>
+      <TR><TD ALIGN="LEFT">+ content: string</TD></TR>
+      <TR><TD ALIGN="LEFT">+ userId: User</TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">+ preview(maxLength: number = 50): string</TD></TR>
+    </TABLE>
+  >];
+
+  Storage [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#344054">
+      <TR><TD BGCOLOR="#F0F1F3"><B>Storage&lt;T&gt;</B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">- items: T[]</TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">+ addItem(item: T): void</TD></TR>
+      <TR><TD ALIGN="LEFT">+ removeItem(item: T): boolean</TD></TR>
+      <TR><TD ALIGN="LEFT">+ getAllItems(): T[]</TD></TR>
+    </TABLE>
+  >];
+
+  Admin -> User [arrowhead=empty, label="Inheritance", minlen=1];
+  User -> NoteBook [dir=both, arrowtail=odiamond, arrowhead=none, taillabel="1", headlabel="0..*", label="Aggregation", labeldistance=3.8, labelangle=-35, minlen=2];
+  NoteBook -> Note [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*", label="Composition", labeldistance=3.8, labelangle=35, minlen=2];
+  Note -> User [dir=both, arrowtail=none, arrowhead=vee, taillabel="0..*", headlabel="1", label="Association: author", labeldistance=3.8, labelangle=20, constraint=false, minlen=3];
+
+  {rank=same; Admin; User;}
+  {rank=same; NoteBook; Note;}
+  {rank=same; Storage;}
+  NoteBook -> Storage [style=invis, weight=0.5];
+}
